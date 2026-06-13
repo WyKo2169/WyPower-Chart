@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>WyPower Chart</title>
+<style>
+        body{
+            text-align: center;
+            font-size: 17px; background: radial-gradient(mediumblue,purple);
+padding: 15px 15px;
+        }
+        table{
+            border-collapse: collapse;
+            border: 1px solid black;
+            margin: 0 auto;
+        }
+        th, td {
+            border: 3px solid black;
+            font-family: "montserrat-bold", Verdana, Geneva, sans-serif; font-weight: bold;
+        }
+th{background-color: white;}
+        .exploration{
+            background-color: deepskyblue;
+        }
+        .resourceful{
+            background-color: orange;
+        }
+        .survivability{
+            background-color: purple;
+        }
+        .hinderance{
+            background-color: red;
+        }
+.explorationtxt{color: deepskyblue; background-color:black; border-radius: 8px;}
+.resourcefultxt{color: orange; background-color:black; border-radius: 8px;}
+.survivabilitytxt{color: purple; background-color:black; border-radius: 8px;}
+.hinderancetxt{color: red; background-color:black; border-radius: 8px;}
+p{font-size: 35px; margin: 10px 50px; font-family: "montserrat-bold", sans-serif; background-color: white; border-radius: 15px;}
+em{font-size:30px; color: lawngreen; background-color: #808080; border-radius: 8px;}
+h1{font-family: "Minecraft Ten", sans-serif; font-size: 70px;}
+
+    </style>
+</head>
+<body>
+
+    <h1>WyPower Chart</h1>
+
+    <p><em>General Guidelines: </em>
+        The WyPower Chart is a point-based effect system designed for Minecraft <em>Bedrock Edition</em> (for the time being).
+        Players may select effects up to a total cap of <em>8 points.</em> Positive effects cost points,
+        while negative effects refund points. Some effects cannot be combined with other specific effects in order to not break the system. The formula for point cost is: <em>points per level * levels picked = point cost (for selected effect)</em>.
+        Particles for all effects are disabled by adding <em>true</em> to the end of the command. Categories include: <strong class="explorationtxt">Exploration</strong>, <strong class="resourcefultxt">Resourceful</strong>, <strong class="survivabilitytxt"> Survivability</strong>, and <strong class="hinderancetxt">Hinderance</strong>. The point cap for <strong class="survivabilitytxt">defensive</strong> effects is 8 total points,
+        and <strong class="hinderancetxt">negative</strong> effects have a maximum total of -10 points.
+    </p>
+
+    <table border="1">
+        <thead>
+            <tr>
+                <th>Stat Effect</th>
+                <th>Effect Given</th>
+                <th>Level Cap</th>
+                <th>Points Per Level</th>
+                <th>Other Info</th>
+            </tr>
+        </thead>
+        <tbody>
+
+            <!-- Exploration -->
+            <tr id="speed" class="exploration">
+                <td>Speed</td>
+                <td>20% speed/lvl boost</td>
+                <td>7</td>
+                <td>0.5</td>
+                <td>Permanent | Cannot use with Slowness</td>
+            </tr>
+
+            <tr id="jump-boost" class="exploration">
+                <td>Jump Boost</td>
+                <td>+100% jump height/lvl boost</td>
+                <td>5</td>
+                <td>0.25</td>
+                <td>Permanent | (two levels)</td>
+            </tr>
+
+            <tr id="water-breathe" class="exploration">
+                <td>Water Breathe</td>
+                <td>cannot drown</td>
+                <td>1</td>
+                <td>1</td>
+                <td>Permanent</td>
+            </tr>
+
+            <tr id="night-vision" class="exploration">
+                <td>Night Vision</td>
+                <td>can see in dark areas</td>
+                <td>1</td>
+                <td>1</td>
+                <td>Permanent</td>
+            </tr>
+
+            <tr id="slow-falling" class="exploration">
+                <td>Slow Falling</td>
+                <td>fall slowly | no fall damage</td>
+                <td>1</td>
+                <td>0.75</td>
+                <td>Permanent (Cannot perform crits)</td>
+            </tr>
+
+            <tr id="trial-omen" class="exploration">
+                <td>Trial Omen</td>
+                <td>infinite ominous trials</td>
+                <td>1</td>
+                <td>0.25</td>
+                <td>Permanent</td>
+            </tr>
+
+		<tr id="unbound" class="exploration">
+                <td>Unbound</td>
+                <td>immune to slowness and wither</td>
+                <td>1</td>
+                <td>0.25</td>
+                <td>Permanent | cannot use with slowness</td>
+            </tr>
+
+            <!-- Resourceful -->
+            <tr id="haste" class="resourceful">
+                <td>Haste</td>
+                <td>20% mine speed/lvl boost</td>
+                <td>4</td>
+                <td>1</td>
+                <td>Permanent</td>
+            </tr>
+
+            <tr id="strength" class="resourceful">
+                <td>Strength</td>
+                <td>~30% damage boost*</td>
+                <td>6</td>
+                <td>0.5</td>
+                <td>10x sec duration | Reapplies every 60 sec</td>
+            </tr>
+
+            <tr id="invisibility" class="resourceful">
+                <td>Invisibility</td>
+                <td>become invisible</td>
+                <td>1</td>
+                <td>3.25</td>
+                <td>Permanent</td>
+            </tr>
+
+            <tr id="village-hero" class="resourceful">
+                <td>Village Hero</td>
+                <td>permanent trade discount</td>
+                <td>1</td>
+                <td>1</td>
+                <td>Permanent 42.5% trade reduction</td>
+            </tr>
+
+            <tr id="anti-venom" class="resourceful">
+                <td>Anti-Venom</td>
+                <td>immune to poison and weakness</td>
+                <td>1</td>
+                <td>0.25</td>
+                <td>Permanent | cannot use with weakness</td>
+            </tr>
+
+            <tr id="final-farewell" class="resourceful">
+                <td>Final Farewell</td>
+                <td>wind charged, weaving, oozing</td>
+                <td>1</td>
+                <td>0.25</td>
+                <td>Permanent</td>
+            </tr>
+
+            <!-- Survivability -->
+            <tr id="instant-hp" class="survivability">
+                <td>Instant Health</td>
+                <td>burst heal every so often</td>
+                <td>5</td>
+                <td>1</td>
+                <td>heal 4x health every 120 seconds</td>
+            </tr>
+
+            <tr id="resistance" class="survivability">
+                <td>Resistance</td>
+                <td>20% damage reduction/lvl</td>
+                <td>2</td>
+                <td>3.5</td>
+                <td>Permanent</td>
+            </tr>
+
+            <tr id="fire-resistance" class="survivability">
+                <td>Fire Resistance</td>
+                <td>immunity to all fire damage</td>
+                <td>1</td>
+                <td>3.5</td>
+                <td>Permanent</td>
+            </tr>
+
+            <tr id="health-boost" class="survivability">
+                <td>Health Boost</td>
+                <td>4 HP per level</td>
+                <td>5</td>
+                <td>1.5</td>
+                <td>Permanent</td>
+            </tr>
+
+            <tr id="absorption" class="survivability">
+                <td>Absorption (T)</td>
+                <td>4 HP temporary boost</td>
+                <td>4</td>
+                <td>1.75</td>
+                <td>40-5x sec duration | Reapplies every 60 seconds</td>
+            </tr>
+
+            <tr id="saturation" class="survivability">
+                <td>Saturation</td>
+                <td>never have to eat</td>
+                <td>1</td>
+                <td>5</td>
+                <td>Permanent | cannot use with hunger</td>
+            </tr>
+
+            <!-- Hinderance -->
+            <tr id="slowness" class="hinderance">
+                <td>Slowness</td>
+                <td>15% speed reduction/lvl</td>
+                <td>4</td>
+                <td>-1</td>
+                <td>Permanent | Cannot use with Speed</td>
+            </tr>
+
+            <tr id="mining-fatigue" class="hinderance">
+                <td>Mining Fatigue</td>
+                <td>70% mine speed reduction*</td>
+                <td>3</td>
+                <td>-2</td>
+                <td>15x sec duration | Reapplies every 45 seconds</td>
+            </tr>
+
+            <tr id="hunger" class="hinderance">
+                <td>Hunger</td>
+                <td>lose saturation faster</td>
+                <td>3</td>
+                <td>-2.25</td>
+                <td>Permanent | cannot use with saturation</td>
+            </tr>
+
+            <tr id="weakness" class="hinderance">
+                <td>Weakness</td>
+                <td>~30% less damage dealt*</td>
+                <td>6</td>
+                <td>-0.5</td>
+                <td>10x sec duration | Reapplies every 60 sec</td>
+            </tr>
+
+            <tr id="darkness" class="hinderance">
+                <td>Darkness</td>
+                <td>reduce sight to ~14 blocks*</td>
+                <td>6</td>
+                <td>-1.25</td>
+                <td>15x sec duration | Reapplies every 90 sec</td>
+            </tr>
+
+            <tr id="infested" class="hinderance">
+                <td>Infested</td>
+                <td>spawn silverfish when hit (10%)*</td>
+                <td>3</td>
+                <td>-0.5</td>
+                <td>20x duration | Reapplies every 60 sec</td>
+            </tr>
+
+        </tbody>
+    </table>
+
+    <p>
+        If you use the WyPower Chart in YouTube content 
+or other media/public projects,
+        please give credit to <em>Wyper2169</em> for the original design. Enjoy :)
+    </p>
+
+</body>
+</html>
